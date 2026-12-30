@@ -18,6 +18,16 @@
     "close": "Close annotation",
     "continue": "Close and continue exploring"
   },
+  "artifactData": {
+    "khiemCungKy": {
+      "title": "The Khiêm Cung Ký Stele",
+      "type": "National treasure since 2015",
+      "dynasty": "Nguyễn",
+      "material": "Thanh stone",
+      "year": "Text written in 1871, carving finished in 1875",
+      "history": "Emperor Tự Đức ordered work on the Khiêm Cung Ký stele to begin in 1871, and it was finished in 1875. Steles of other emperors were usually written by their sons to praise their fathers. This is the only stele text that an emperor wrote about himself.\n\nWith more than 4,482 Han characters, the text is an honest autobiography in which Emperor Tự Đức admits his own faults before history, from losing the country to French colonial rule to having no heir. The 20-tonne stele was recognised as a national treasure in 2015 for its historical value and the fine stone carving of the Nguyễn dynasty."
+    }
+  },
   "guidedTour": {
     "intro": {
       "eyebrow": "Guided journey",

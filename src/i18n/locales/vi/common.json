@@ -18,6 +18,16 @@
     "close": "Đóng chú thích",
     "continue": "Đóng và tiếp tục khám phá"
   },
+  "artifactData": {
+    "khiemCungKy": {
+      "title": "Bia Khiêm Cung Ký",
+      "type": "Bảo vật quốc gia từ năm 2015",
+      "dynasty": "Nguyễn",
+      "material": "Đá thanh",
+      "year": "Bài văn soạn năm 1871, khắc xong năm 1875",
+      "history": "Bia Khiêm Cung Ký được vua Tự Đức cho khởi công xây dựng vào năm 1871 và hoàn thành năm 1875. Khác với các tấm bia của các vị vua khác (thường do con trai viết để ca ngợi cha), đây là bài văn bia duy nhất do chính nhà vua tự soạn thảo cho mình.\n\nVới hơn 4.482 chữ Hán, bài văn bia là một bản \"tự truyện\" chân thực, nơi vua Tự Đức tự nhận những lỗi lầm (tội) của mình trước lịch sử: từ việc để mất nước vào tay thực dân Pháp đến việc không có con nối dõi. Tấm bia nặng 20 tấn này được công nhận là Bảo vật quốc gia vào năm 2015 nhờ giá trị lịch sử và nghệ thuật điêu khắc đá tinh xảo của thời Nguyễn."
+    }
+  },
   "guidedTour": {
     "intro": {
       "eyebrow": "Hành trình có hướng dẫn",
