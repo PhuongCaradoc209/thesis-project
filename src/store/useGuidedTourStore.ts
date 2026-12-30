@@ -6,6 +6,7 @@ import type {
   GuidedTourStep,
   GuidedTourStepType,
 } from '../types/guidedTour.types';
+import type { LocalizedText } from '../utils/pickLang';
 
 const STORAGE_KEY = 'guided-tour-progress:v2';
 
@@ -14,8 +15,12 @@ type GuidedTourFeedback = {
   id: number;
 };
 
-type GuidedNarration = {
-  url: string;
+export type GuidedNarration = {
+  /** Audio from the tour document: a plain (Vietnamese) URL or { vi, en }. */
+  audio: LocalizedText;
+  /** Scene of the tour and narration slot ('intro', 'completion' or a stepId), used to find bundled EN audio. */
+  sceneId: string;
+  slot: string;
   id: number;
 };
 
@@ -104,6 +109,10 @@ function eventMatchesStep(event: GuidedTourEvent, step: GuidedTourStep) {
   return event.type === 'artifact_annotation_opened' && event.artifactId === step.artifactId;
 }
 
+function makeNarration(tour: GuidedTour, slot: string, audio: LocalizedText, id = Date.now()): GuidedNarration {
+  return { audio, sceneId: tour.sceneId, slot, id };
+}
+
 export const useGuidedTourStore = create<GuidedTourState & GuidedTourActions>((set, get) => ({
   ...readStoredProgress(),
   tour: null,
@@ -172,7 +181,7 @@ export const useGuidedTourStore = create<GuidedTourState & GuidedTourActions>((s
       const playCinematic = Boolean(state.tour?.intro);
       const introAudio = playCinematic ? state.tour?.intro?.audioUrl : null;
       return {
-        narration: introAudio ? { url: introAudio, id: Date.now() } : null,
+        narration: introAudio && state.tour ? makeNarration(state.tour, 'intro', introAudio) : null,
         status: playCinematic ? 'cinematic' : 'active',
         currentStepIndex: restart ? 0 : state.currentStepIndex,
         completedStepIds: restart ? [] : state.completedStepIds,
@@ -244,7 +253,7 @@ export const useGuidedTourStore = create<GuidedTourState & GuidedTourActions>((s
       status: isLastStep ? 'completed' : 'active',
       completionPending: isLastStep,
       feedback: { kind: step.discovery ? 'discovery-unlocked' : 'step-complete', id: feedbackId },
-      narration: step.audioUrl ? { url: step.audioUrl, id: feedbackId } : state.narration,
+      narration: step.audioUrl ? makeNarration(state.tour, step.stepId, step.audioUrl, feedbackId) : state.narration,
     });
   },
 
@@ -256,7 +265,7 @@ export const useGuidedTourStore = create<GuidedTourState & GuidedTourActions>((s
       return {
         isCompletionOpen: true,
         completionPending: false,
-        narration: completionAudio ? { url: completionAudio, id: Date.now() } : state.narration,
+        narration: completionAudio && state.tour ? makeNarration(state.tour, 'completion', completionAudio) : state.narration,
       };
     }),
 

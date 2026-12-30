@@ -7,6 +7,7 @@ import type {
   GuidedTourStep,
   GuidedTourStepType,
 } from '../../types/guidedTour.types';
+import type { LocalizedText } from '../../utils/pickLang';
 
 const supportedStepTypes = new Set<GuidedTourStepType>([
   'teleport',
@@ -18,6 +19,17 @@ const supportedStepTypes = new Set<GuidedTourStepType>([
 
 function isNonEmptyString(value: unknown): value is string {
   return typeof value === 'string' && value.trim().length > 0;
+}
+
+/** Accepts a plain URL (Vietnamese narration) or a { vi, en } map of URLs. */
+function parseAudioUrl(value: unknown): LocalizedText | undefined {
+  if (isNonEmptyString(value)) return value;
+  if (!value || typeof value !== 'object') return undefined;
+
+  const urls = value as Record<string, unknown>;
+  const vi = isNonEmptyString(urls.vi) ? urls.vi : undefined;
+  const en = isNonEmptyString(urls.en) ? urls.en : undefined;
+  return vi || en ? { vi, en } : undefined;
 }
 
 function isVector3(value: unknown): value is number[] {
@@ -75,7 +87,7 @@ function parseIntro(value: unknown, tourId: string): GuidedTourIntro | undefined
     duration: Number(intro.duration),
     title: intro.title as string,
     caption: isNonEmptyString(intro.caption) ? intro.caption : undefined,
-    audioUrl: isNonEmptyString(intro.audioUrl) ? intro.audioUrl : null,
+    audioUrl: parseAudioUrl(intro.audioUrl) ?? null,
     skippable: typeof intro.skippable === 'boolean' ? intro.skippable : true,
   };
 }
@@ -108,7 +120,7 @@ function parseStep(value: unknown, tourId: string): GuidedTourStep | null {
     hint: step.hint as string,
     artifactId: isNonEmptyString(step.artifactId) ? step.artifactId : undefined,
     radius: Number.isFinite(step.radius) && Number(step.radius) > 0 ? Number(step.radius) : undefined,
-    audioUrl: isNonEmptyString(step.audioUrl) ? step.audioUrl : undefined,
+    audioUrl: parseAudioUrl(step.audioUrl),
     discovery: parseDiscovery(step.discovery),
   };
 }
@@ -143,7 +155,7 @@ export const getGuidedToursByScene = async (sceneId: string): Promise<GuidedTour
         title: data.title,
         description: data.description,
         intro: parseIntro(data.intro, tourDocument.id),
-        completionAudioUrl: isNonEmptyString(data.completionAudioUrl) ? data.completionAudioUrl : undefined,
+        completionAudioUrl: parseAudioUrl(data.completionAudioUrl),
         steps,
       },
     ];
