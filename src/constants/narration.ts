@@ -6,7 +6,7 @@ import { SCENE_IDS } from './markers';
  * has the Vietnamese audioUrl.
  *
  * Keys: scene id -> narration slot ('intro', 'completion' or a stepId).
- * Script: tuduc-narration-en.md (project files), voiced with Kokoro TTS (voice af_heart).
+ * Script: tuduc-narration-en-tts.md (project files, no Vietnamese names), voiced with Kokoro TTS (voice af_heart).
  */
 const TU_DUC_EN = '/scenes/tuduc/narration/en';
 
