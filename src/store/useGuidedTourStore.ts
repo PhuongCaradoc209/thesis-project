@@ -6,6 +6,7 @@ import type {
   GuidedTourStep,
   GuidedTourStepType,
 } from '../types/guidedTour.types';
+import type { LocalizedText } from '../utils/pickLang';
 
 const STORAGE_KEY = 'guided-tour-progress:v2';
 
@@ -15,7 +16,7 @@ type GuidedTourFeedback = {
 };
 
 type GuidedNarration = {
-  url: string;
+  url: LocalizedText;
   id: number;
 };
 

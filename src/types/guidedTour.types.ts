@@ -1,3 +1,5 @@
+import type { LocalizedText } from '../utils/pickLang';
+
 export type GuidedTourStepType =
   | 'teleport'
   | 'reach_scene_point'
@@ -16,7 +18,7 @@ export interface GuidedTourIntro {
   duration: number;
   title: string;
   caption?: string;
-  audioUrl?: string | null;
+  audioUrl?: LocalizedText | null;
   skippable?: boolean;
 }
 
@@ -36,7 +38,7 @@ export interface GuidedTourStep {
   hint: string;
   artifactId?: string;
   radius?: number;
-  audioUrl?: string;
+  audioUrl?: LocalizedText;
   discovery?: GuidedTourDiscovery;
 }
 
@@ -46,7 +48,7 @@ export interface GuidedTour {
   title: string;
   description: string;
   intro?: GuidedTourIntro;
-  completionAudioUrl?: string;
+  completionAudioUrl?: LocalizedText;
   steps: GuidedTourStep[];
 }
 
